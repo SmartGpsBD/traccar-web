@@ -4,6 +4,7 @@ import PlaceIcon from '@mui/icons-material/Place';
 import DrawIcon from '@mui/icons-material/Draw';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import FolderIcon from '@mui/icons-material/Folder';
+import RouterIcon from '@mui/icons-material/Router';
 import SettingsIcon from '@mui/icons-material/Settings';
 import BuildIcon from '@mui/icons-material/Build';
 import BookIcon from '@mui/icons-material/Book';
@@ -147,14 +148,12 @@ const SettingsMenu = () => {
                 location.pathname !== `/settings/user/${userId}`
               }
             />
-        <MenuItem
-          title={t('settingsProtocols')}
-          link="/settings/protocols"
-          icon={<RouterIcon />}
-          selected={location.pathname === '/settings/protocols'}
-        />
-        {manager && (
-          <>
+            <MenuItem
+              title={t('settingsProtocols')}
+              link="/settings/protocols"
+              icon={<RouterIcon />}
+              selected={location.pathname === '/settings/protocols'}
+            />
             <MenuItem
               title={t('serverAnnouncement')}
               link="/settings/announcement"
