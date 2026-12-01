@@ -85,6 +85,7 @@ const DevicesPage = () => {
       item.uniqueId?.toLowerCase().includes(query) ||
       item.phone?.toLowerCase().includes(query) ||
       item.imei?.toLowerCase().includes(query) ||
+      item.nationalId?.toLowerCase().includes(query) ||
       item.model?.toLowerCase().includes(query) ||
       item.activation?.toLowerCase().includes(query) ||
       item.contact?.toLowerCase().includes(query) ||
@@ -115,6 +116,7 @@ const DevicesPage = () => {
       [t('deviceIdentifier')]: item.uniqueId,
       [t('sharedPhone')]: item.phone,
       IMEI: item.imei,
+      NID: item.nationalId,
       [t('deviceModel')]: item.model,
       Activation: item.activation,
       SimValidity: formatTime(item.payment, 'raw'),
@@ -190,6 +192,15 @@ const DevicesPage = () => {
                 IMEI
               </TableSortLabel>
             </TableCell>
+            <TableCell sortDirection={orderBy === 'nid' ? order : false}>
+              <TableSortLabel
+                active={orderBy === 'nid'}
+                direction={orderBy === 'nid' ? order : 'asc'}
+                onClick={() => handleRequestSort('nid')}
+              >
+                NID
+              </TableSortLabel>
+            </TableCell>
             <TableCell sortDirection={orderBy === 'model' ? order : false}>
               <TableSortLabel
                 active={orderBy === 'model'}
@@ -259,6 +270,7 @@ const DevicesPage = () => {
                 <TableCell>{item.uniqueId}</TableCell>
                 <TableCell>{item.phone}</TableCell>
                 <TableCell>{item.imei}</TableCell>
+                <TableCell>{item.nationalId}</TableCell>
                 <TableCell>{item.model}</TableCell>
                 <TableCell>{item.activation}</TableCell>
                 <TableCell>{formatTime(item.simValidity, 'raw')}</TableCell>

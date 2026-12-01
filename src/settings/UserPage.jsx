@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import dayjs from 'dayjs';
 import {
   Accordion,
   AccordionSummary,
@@ -373,12 +374,12 @@ const UserPage = () => {
               <TextField
                 label={t('userExpirationTime')}
                 type="date"
-                value={item.expirationTime ? item.expirationTime.split('T')[0] : '2026-01-01'}
+                value={item.expirationTime ? item.expirationTime.split('T')[0] : 'dd-----yyyy'}
                 onChange={(e) => {
                   if (e.target.value) {
                     setItem({
                       ...item,
-                      expirationTime: new Date(e.target.value).endOf('day').toISOString(),
+                      expirationTime: dayjs(e.target.value).endOf('day').format(),
                     });
                   }
                 }}
